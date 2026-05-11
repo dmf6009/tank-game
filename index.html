@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小小火柴人军团</title>
+  <meta name="description" content="给二年级小朋友的答题闯关网页游戏：学数学、英语、语文，赚金币，养成火柴人军团。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">寓教于乐 · 二年级友好</p>
+        <h1>小小火柴人军团</h1>
+        <p class="hero-text">
+          先答题赚金币，再给火柴人买装备和伙伴，
+          一起守住营地，打退来袭的敌军军团。
+        </p>
+        <div class="hero-tags">
+          <span>数学闯关</span>
+          <span>英语单词</span>
+          <span>语文积累</span>
+          <span>简单塔防</span>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="stat-card">
+          <span class="stat-label">金币</span>
+          <strong id="gold-display">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">连对</span>
+          <strong id="streak-display">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">关卡</span>
+          <strong id="stage-display">1</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">答对题数</span>
+          <strong id="correct-display">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel quiz-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">第一步</p>
+            <h2>答题赚金币</h2>
+          </div>
+          <div class="subject-tabs" id="subject-tabs">
+            <button class="subject-tab active" data-subject="math">数学</button>
+            <button class="subject-tab" data-subject="english">英语</button>
+            <button class="subject-tab" data-subject="chinese">语文</button>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="difficulty-row" id="english-difficulty-row" hidden>
+            <span class="difficulty-label">英语难度</span>
+            <div class="difficulty-tabs" id="english-difficulty-tabs">
+              <button class="difficulty-tab active" data-level="basic">基础</button>
+              <button class="difficulty-tab" data-level="intermediate">进阶</button>
+              <button class="difficulty-tab" data-level="challenge">挑战</button>
+            </div>
+          </div>
+          <div class="question-meta">
+            <span id="question-badge">数学训练</span>
+            <span id="reward-badge">答对 +5 金币</span>
+          </div>
+          <p class="question-text" id="question-text">准备好了吗？</p>
+          <div class="answers" id="answers"></div>
+          <div class="quiz-actions">
+            <button class="primary-btn" id="next-question-btn">换一题</button>
+            <button class="secondary-btn" id="reset-progress-btn">重置进度</button>
+          </div>
+          <p class="feedback" id="feedback">点击答案开始吧。</p>
+        </div>
+      </section>
+
+      <section class="panel shop-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">第二步</p>
+            <h2>商店升级</h2>
+          </div>
+          <p class="panel-note">花金币让火柴人更强，伙伴会在每场战斗里自动出战。</p>
+        </div>
+        <div class="shop-grid" id="shop-grid"></div>
+        <div class="hero-stats" id="hero-stats"></div>
+      </section>
+
+      <section class="panel battle-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">第三步</p>
+            <h2>守卫营地</h2>
+          </div>
+          <div class="battle-actions">
+            <button class="primary-btn" id="start-battle-btn">开始战斗</button>
+            <button class="secondary-btn" id="heal-btn">营地补给 8 金币</button>
+          </div>
+        </div>
+
+        <div class="battle-status">
+          <div class="status-block">
+            <span>营地血量</span>
+            <strong id="base-hp-display">120 / 120</strong>
+          </div>
+          <div class="status-block">
+            <span>敌军波次</span>
+            <strong id="wave-display">未开始</strong>
+          </div>
+          <div class="status-block">
+            <span>战斗消息</span>
+            <strong id="battle-message">先答题攒金币，再出发。</strong>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="battle-canvas" width="960" height="320" aria-label="火柴人战场"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+
+# Local preview / editor noise
+.vscode/
+.idea/
