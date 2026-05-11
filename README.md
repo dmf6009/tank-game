@@ -15,7 +15,6 @@
 - `index.html`
 - `styles.css`
 - `script.js`
-- `_redirects`
 
 Cloudflare Pages 直接把这个根目录当作站点内容即可。
 
@@ -87,11 +86,10 @@ Build output directory: .
 index.html
 styles.css
 script.js
-_redirects
 README.md
 ```
 
-其中真正部署必须的是前四个，`README.md` 只是说明文档。
+其中真正部署必须的是前三个，`README.md` 只是说明文档。
 
 ## 后续适合继续加的内容
 
